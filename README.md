@@ -104,6 +104,8 @@ You can use different placeholders in the Header and Body configuration values. 
 | `%document_type_name%` | The Document Type Name |
 | `%document_file_name%` | The Document Filename Name |
 | `%document_created_at%` | The Date when the document was created |
+| `%document_created_year%` | The Year when the document was created |
+| `%document_created_month%` | The Month when the document was created |
 | `%document_modified_at%` | The Date when the document was modified the last time |
 
 ### Yaml Example Values

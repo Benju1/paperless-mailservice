@@ -26,6 +26,7 @@ type config struct {
 			MailBody        string
 			MailHeader      string
 			Tags            []string
+			FileNameFormat  string `validate:"required"`
 		}
 	}
 	Email struct {

@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"time"
 )
 
 // Doucment represents a paperless Document
@@ -25,15 +26,26 @@ type Document struct {
 
 // getFileName returns the archived filename. For encrypted files it uses the original name.
 func (d *Document) getFileName() string {
-	if d.FileName != "" {
-		return d.FileName
+	if d.StoragePath == 0 {
+		return d.OriginalFileName
 	}
-	return d.OriginalFileName
+	return d.FileName
 }
 
 // getDocumentURL returns the Url to the document inside Paperless
 func (d *Document) getDocumentURL() string {
 	return fmt.Sprintf("%sdocuments/%d/details", Config.Paperless.InstanceURL, d.ID)
+}
+
+// 
+func (d *Document) getCreatedYear() string {
+	t, _ := time.Parse(time.RFC3339, d.CreatedAt)
+	return fmt.Sprintf("%d", t.Year())
+}
+
+func (d *Document) getCreatedMonth() string {
+	t, _ := time.Parse(time.RFC3339, d.CreatedAt)
+	return fmt.Sprintf("%02d", t.Month())
 }
 
 // Tag represents a paperless Tag
